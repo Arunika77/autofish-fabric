@@ -119,6 +119,7 @@ public final class AutoFishEngine {
         if (overlay || message == null) {
             return;
         }
+        StorageRun.onGameMessage(message.getString());
         if (FishingMath.isEntityClearMessage(message.getString())) {
             entityClearPending = true;
         }
@@ -179,6 +180,7 @@ public final class AutoFishEngine {
         MultiPlayerGameMode gameMode = client.gameMode;
         if (player == null || level == null || gameMode == null) {
             resetTransientState();
+            StorageRun.reset();
             SOUND_QUEUE.clear();
             return;
         }
@@ -189,6 +191,15 @@ public final class AutoFishEngine {
         }
 
         List<CapturedSound> drained = drainSounds();
+
+        // [auto-storage] Selama putaran penyimpanan berjalan, mesin pancing diam total.
+        if (StorageRun.isActive()) {
+            StorageRun.tick(client, config, player, gameMode, true, false, false, false);
+            if (!StorageRun.isActive()) {
+                resumeAfterStorage(config);
+            }
+            return;
+        }
 
         InteractionHand rodHand = findRodHand(player);
         boolean holdingRodHand = rodHand != null;
@@ -274,6 +285,16 @@ public final class AutoFishEngine {
             recastTicks = Math.max(1, config.retryDelayTicks);
         }
 
+        // [auto-storage] recastTicks > 0 ikut dihitung memancing: sesudah menarik kail, sesi lama ditandai berhenti
+        // oleh suara tarikan dan baru hidup lagi saat kail dilempar.
+        StorageRun.Gate gate = StorageRun.tick(client, config, player, gameMode,
+                holdingRodHand && (activelyFishingSession || recastTicks > 0),
+                isLineOut(player), config.autoRefillBait && baitHud instanceof BaitHudState.NoBait,
+                baitRefill.isActive());
+        if (gate == StorageRun.Gate.BUSY) {
+            return;
+        }
+
         MagicBaitStepResult baitStep = stepMagicBait(
                 config,
                 player,
@@ -284,7 +305,13 @@ public final class AutoFishEngine {
         );
 
         PendingAction action = PendingAction.NONE;
-        if (config.enabled && !containerUiOpen && !isCreativeOrSpec) {
+        if (gate == StorageRun.Gate.HOLD) {
+            // [tahan] Tas penuh: tarik kail kalau masih di luar, jangan melempar lagi.
+            idleReadyTicks = 0;
+            if (player.fishing != null && !player.fishing.isRemoved()) {
+                action = splashPending ? PendingAction.REEL_CATCH : PendingAction.REEL_RESET;
+            }
+        } else if (config.enabled && !containerUiOpen && !isCreativeOrSpec) {
             int patienceTicks = Math.max(5, config.patienceSeconds) * 20;
             if (recastTicks > 1) {
                 recastTicks--;
@@ -400,12 +427,33 @@ public final class AutoFishEngine {
         }
 
         HudFormat hud = BaitLogic.formatHud(config.enabled, catches, baitHud, config.showBaitHud);
+        String storage = StorageRun.hudText();
+        if (storage != null) {
+            hud = new HudFormat(hud.text() + " | " + storage, StorageRun.isActive() ? 0xFF55EEFF : 0xFFFF8844);
+        }
         int w = client.font.width(hud.text()) + 6;
         int h = 12;
         int x = 6;
         int y = 6;
         graphics.fill(x, y, x + w, y + h, 0x78000000);
         graphics.text(client.font, hud.text(), x + 3, y + 2, hud.argbColor(), true);
+    }
+
+    private static boolean isLineOut(LocalPlayer player) {
+        return (player.fishing != null && !player.fishing.isRemoved()) || myBobber != null || awaitingThrowTicks > 0;
+    }
+
+    /** [auto-storage] Lanjut memancing: lempar lagi sesudah jeda biasa. */
+    private static void resumeAfterStorage(AutoFishConfig config) {
+        splashPending = false;
+        catchDelayRemaining = 0;
+        idleReadyTicks = 0;
+        myBobber = null;
+        hadLiveHook = false;
+        entityClearPending = false;
+        if (holdingRod && (activelyFishingSession || recastTicks > 0)) {
+            recastTicks = Math.max(2, config.retryDelayTicks);
+        }
     }
 
     private static List<CapturedSound> drainSounds() {

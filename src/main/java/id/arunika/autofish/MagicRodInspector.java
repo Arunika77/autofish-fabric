@@ -51,6 +51,27 @@ public final class MagicRodInspector {
         return BaitLogic.isFishPelletData(sfId, customName, loreLines);
     }
 
+    /** [pilah] ID Slimefun persis dari data item, atau null. Nama dan lore tidak dipakai karena bisa ditiru. */
+    public static String slimefunId(ItemStack stack) {
+        CompoundTag pdc = publicBukkitValues(stack);
+        return pdc == null ? null : pdc.getString("slimefun:slimefun_item").orElse(null);
+    }
+
+    /** [pilah] Golongan item untuk auto storage. Ikan hanya dikenali dari ID yang ada di katalog. */
+    public static StoragePlanner.Kind storageKind(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return StoragePlanner.Kind.EMPTY;
+        }
+        String id = slimefunId(stack);
+        if (inspectMagicRod(stack) != null || "MF_BAIT_BAG".equals(id)) {
+            return StoragePlanner.Kind.KEEP;
+        }
+        if (isFishPellet(stack)) {
+            return StoragePlanner.Kind.PELLET;
+        }
+        return FishCatalog.lockOf(id) != null ? StoragePlanner.Kind.FISH : StoragePlanner.Kind.OTHER;
+    }
+
     private static CompoundTag publicBukkitValues(ItemStack stack) {
         CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
         if (customData == null || customData.isEmpty()) {

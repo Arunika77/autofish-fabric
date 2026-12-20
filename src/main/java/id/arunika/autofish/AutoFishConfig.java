@@ -30,6 +30,15 @@ public final class AutoFishConfig {
     public double validRange = 2.5;
     public int catchDelayTicks = 0;
     public int retryDelayTicks = 14;
+    /** [auto-storage] Simpan isi tas ke PV saat slot kosong tinggal storageFreeSlots atau kurang. */
+    public boolean autoStorage = true;
+    /** [auto-storage] Buang ikan yang slot PV-nya sudah 64. */
+    public boolean disposeExcessFish = true;
+    public int storageFreeSlots = 1;
+    /** Jeda antar klik di layar PV, dalam tick. */
+    public int storageClickDelay = 3;
+    public String vaultCommand = "pv";
+    public String disposalCommand = "disposal";
 
     public static Path defaultPath() {
         return FabricLoader.getInstance().getConfigDir().resolve("autofish.json");
@@ -75,6 +84,14 @@ public final class AutoFishConfig {
         }
     }
 
+    private static String command(String value, String fallback) {
+        String v = value == null ? "" : value.trim();
+        while (v.startsWith("/")) {
+            v = v.substring(1);
+        }
+        return v.isEmpty() ? fallback : v;
+    }
+
     public void clamp() {
         if (refillBaitThreshold < 0) {
             refillBaitThreshold = 0;
@@ -101,5 +118,9 @@ public final class AutoFishConfig {
         } else if (retryDelayTicks > 200) {
             retryDelayTicks = 200;
         }
+        storageFreeSlots = Math.max(0, Math.min(10, storageFreeSlots));
+        storageClickDelay = Math.max(1, Math.min(20, storageClickDelay));
+        vaultCommand = command(vaultCommand, "pv");
+        disposalCommand = command(disposalCommand, "disposal");
     }
 }

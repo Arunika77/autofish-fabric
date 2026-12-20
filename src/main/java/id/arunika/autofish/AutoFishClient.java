@@ -2,11 +2,15 @@ package id.arunika.autofish;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
 
@@ -42,11 +46,28 @@ public final class AutoFishClient implements ClientModInitializer {
                 KEY_CATEGORY
         ));
 
+        // [perintah] /autofish store = simpan sekarang, /autofish check = periksa isi PV tanpa memindahkan apa pun
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, ctx) -> dispatcher.register(
+                ClientCommands.literal("autofish")
+                        .then(ClientCommands.literal("store")
+                                .executes(c -> storage(c.getSource(), StorageRun.Mode.STORE)))
+                        .then(ClientCommands.literal("check")
+                                .executes(c -> storage(c.getSource(), StorageRun.Mode.CHECK)))));
+
         ClientTickEvents.END_CLIENT_TICK.register(AutoFishEngine::onEndClientTick);
         ClientReceiveMessageEvents.GAME.register(AutoFishEngine::onGameMessage);
         HudElementRegistry.addLast(
                 Identifier.fromNamespaceAndPath(MOD_ID, "hud"),
                 AutoFishEngine::renderHud
         );
+    }
+
+    private static int storage(FabricClientCommandSource source, StorageRun.Mode mode) {
+        String refused = StorageRun.startManual(source.getPlayer(), mode);
+        if (refused != null) {
+            source.sendError(Component.literal("[AutoFish] " + refused));
+            return 0;
+        }
+        return 1;
     }
 }

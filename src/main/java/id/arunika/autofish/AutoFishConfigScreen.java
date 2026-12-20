@@ -41,7 +41,7 @@ public final class AutoFishConfigScreen extends Screen {
         int leftX = twoCol ? (this.width - (COL_W * 2 + COL_GAP)) / 2 : (this.width - Math.min(220, this.width - 24)) / 2;
         int colW = twoCol ? COL_W : Math.min(220, this.width - 24);
         int rightX = twoCol ? leftX + COL_W + COL_GAP : leftX;
-        int y = Math.max(30, this.height / 2 - 78);
+        int y = Math.max(28, this.height / 2 - 90);
 
         addToggle(leftX, y, colW, "autofish.config.enabled", "autofish.config.enabled.tooltip",
                 config.enabled, v -> config.enabled = v);
@@ -92,7 +92,13 @@ public final class AutoFishConfigScreen extends Screen {
                         String.format(Locale.ROOT, "%.1f", (2 + step * 2) * 0.05)));
 
         int doneW = Math.min(220, wideW);
-        int doneY = r4 + ROW_STEP + 6;
+        // [auto-storage] sakelar penyimpanan PV dan pembuangan kelebihan ikan
+        int r5 = r4 + ROW_STEP;
+        addToggle(leftX, r5, colW, "autofish.config.auto_storage", "autofish.config.auto_storage.tooltip",
+                config.autoStorage, v -> config.autoStorage = v);
+        addToggle(rightX, twoCol ? r5 : r5 + ROW_STEP, colW, "autofish.config.dispose_excess", "autofish.config.dispose_excess.tooltip",
+                config.disposeExcessFish, v -> config.disposeExcessFish = v);
+        int doneY = (twoCol ? r5 : r5 + ROW_STEP) + ROW_STEP + 4;
         this.addRenderableWidget(
                 Button.builder(CommonComponents.GUI_DONE, button -> this.onClose())
                         .bounds((this.width - doneW) / 2, doneY, doneW, ROW_H)
