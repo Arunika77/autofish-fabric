@@ -60,6 +60,9 @@ public final class StorageRun {
     private static boolean manual;
     private static int wait;
     private static int attempts;
+    private static boolean lateScreen;
+    /** [layar-asing] true hanya sesudah layar yang terbuka terbukti PV atau disposal yang diminta. */
+    private static boolean identified;
     private static int clicks;
     private static int visit;
     private static int menuId;
@@ -246,8 +249,15 @@ public final class StorageRun {
                 }
             }
             case ABORT -> {
-                if (screenGone) {
-                    finish(player);
+                // [layar-telat] Dibatalkan saat command sudah terkirim: PV-nya masih bisa terbuka, tunggu lalu tutup.
+                if (lateScreen && player.containerMenu != player.inventoryMenu) {
+                    lateScreen = false;
+                    menuId = player.containerMenu.containerId;
+                    wait = LOAD_TICKS;
+                } else if (screenGone) {
+                    if (!lateScreen || wait == 0) {
+                        finish(player);
+                    }
                 } else if (wait == 0) {
                     leaveScreen(config, player, gameMode);
                 }
@@ -272,6 +282,7 @@ public final class StorageRun {
         visit = next;
         VISITED.add(next);
         attempts = 0;
+        identified = false;
         clicks = 0;
         SEEN_CLICKS.clear();
         send(config, player);
@@ -305,6 +316,7 @@ public final class StorageRun {
             }
             return;
         }
+        identified = true;
         LOGGER.info("[auto-storage] {} opened: \"{}\", {} slots", label(visit), title, view.top().size());
         if (visit <= FishCatalog.FISH_VAULTS) {
             PROVEN_FULL.addAll(StoragePlanner.provenFull(visit, view.top()));
@@ -371,14 +383,16 @@ public final class StorageRun {
         LOGGER.warn("[auto-storage] stop at {}: {}", label(visit), reason);
         problem = reason;
         mayDispose = false;
+        lateScreen = phase == Phase.OPENING;
         phase = Phase.ABORT;
-        wait = 1;
+        wait = lateScreen ? CATCH_SETTLE_TICKS : 1;
         clicks = 0;
     }
 
     /** Sebelum layar ditutup saat gagal: kosongkan kursor, dan di disposal tarik dulu barang yang tidak boleh dibuang. */
     private static void leaveScreen(AutoFishConfig config, LocalPlayer player, MultiPlayerGameMode gameMode) {
-        boolean ours = visit != 0 && player.containerMenu instanceof ChestMenu;
+        // [layar-asing] Layar yang tidak dikenali (toko, disposal berisi) ditutup saja, isinya tidak pernah diklik.
+        boolean ours = identified && player.containerMenu instanceof ChestMenu;
         Step step = !ours ? new Step.Done(false)
                 : visit == StoragePlanner.DISPOSAL && !view(player).top().stream().allMatch(Cell::isEmpty)
                 ? rescueStep(view(player)) : StoragePlanner.stowStep(view(player));

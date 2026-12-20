@@ -107,6 +107,9 @@ public final class AutoFishEngine {
     private static int lostHookTicks = 0;
     private static int manualCooldownTicks = 0;
     private static boolean activelyFishingSession = false;
+    /** [tahan] Jeda sesudah menarik kail saat tas penuh; tanpa ini tiap tick ada klik baru selama server belum membalas. */
+    private static final int HOLD_REEL_TICKS = 30;
+    private static int holdReelCooldown = 0;
     private static int noticeTicks = 0;
     private static int catches = 0;
     private static BaitRefillPhase baitRefill = new BaitRefillPhase.Idle();
@@ -308,10 +311,14 @@ public final class AutoFishEngine {
         if (gate == StorageRun.Gate.HOLD) {
             // [tahan] Tas penuh: tarik kail kalau masih di luar, jangan melempar lagi.
             idleReadyTicks = 0;
-            if (player.fishing != null && !player.fishing.isRemoved()) {
+            if (holdReelCooldown > 0) {
+                holdReelCooldown--;
+            } else if (player.fishing != null && !player.fishing.isRemoved()) {
+                holdReelCooldown = HOLD_REEL_TICKS;
                 action = splashPending ? PendingAction.REEL_CATCH : PendingAction.REEL_RESET;
             }
         } else if (config.enabled && !containerUiOpen && !isCreativeOrSpec) {
+            holdReelCooldown = 0;
             int patienceTicks = Math.max(5, config.patienceSeconds) * 20;
             if (recastTicks > 1) {
                 recastTicks--;
