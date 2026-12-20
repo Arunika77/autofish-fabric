@@ -186,7 +186,7 @@ public final class StoragePlanner {
         return out;
     }
 
-    /** Slot terkunci yang ditempati barang lain. Barang itu dibiarkan; ikannya tetap di tas dan tidak dibuang. */
+    /** Slot terkunci yang ditempati barang lain. Ikan katalog akan dipindah [salah-slot], barang lain dibiarkan. */
     public static List<Integer> foreignSlots(int vault, List<Cell> top) {
         List<Integer> out = new ArrayList<>();
         for (int s = 0; s < top.size(); s++) {
@@ -198,7 +198,11 @@ public final class StoragePlanner {
         return out;
     }
 
-    public static Step fishStep(View v, int vault) {
+    /**
+     * unplaceable = jenis ikan yang slot benarnya diketahui tidak bisa menerima [salah-slot]; ikan itu tidak diambil
+     * dari slot yang salah, supaya tidak memenuhi tas.
+     */
+    public static Step fishStep(View v, int vault, Set<String> unplaceable) {
         if (!v.carried().isEmpty()) {
             return lockAccepts(v, vault, v.carried())
                     ? new Step.Click(true, FishCatalog.lockOf(v.carried().fishId()).slot(), false)
@@ -209,7 +213,53 @@ public final class StoragePlanner {
                 return new Step.Click(false, i, false);
             }
         }
+        // Isi tas sudah masuk sebisanya; sekarang satu ikan salah slot diambil, lalu tas diperiksa lagi dari awal.
+        if (emptyOutside(v, PELLET_SLOTS) >= 0) {
+            for (int s = 0; s < v.top().size(); s++) {
+                if (misplaced(v, vault, s) && !unplaceable.contains(v.top().get(s).fishId())) {
+                    return new Step.Click(true, s, false);
+                }
+            }
+        }
         return new Step.Done(false);
+    }
+
+    // ---------------------------------------------------------------- [salah-slot]
+
+    private static boolean misplaced(View v, int vault, int slot) {
+        Cell c = v.top().get(slot);
+        if (c.kind() != Kind.FISH) {
+            return false;
+        }
+        FishCatalog.Lock lock = FishCatalog.lockOf(c.fishId());
+        return (lock.vault() != vault || lock.slot() != slot) && lock.slot() < v.top().size();
+    }
+
+    /**
+     * PV yang harus dikunjungi (lagi) karena klik ini mengambil ikan miliknya dari PV lain, atau null. Selalu berhenti:
+     * tiap pengambilan mengurangi jumlah ikan salah slot, dan tidak ada langkah yang menambahnya.
+     */
+    public static Integer revisitAfter(View v, int vault, Step.Click c) {
+        if (vault > FishCatalog.FISH_VAULTS || !c.top() || !v.carried().isEmpty()
+                || v.top().get(c.index()).kind() != Kind.FISH) {
+            return null;
+        }
+        int home = FishCatalog.lockOf(v.top().get(c.index()).fishId()).vault();
+        return home == vault ? null : home;
+    }
+
+    /** Jenis milik PV ini yang slotnya tidak bisa menerima: ditempati barang bukan ikan, atau penuh tanpa pembuangan. */
+    public static Set<String> unplaceable(int vault, List<Cell> top, boolean mayDispose) {
+        Set<String> out = new HashSet<>();
+        for (int s = 0; s < top.size(); s++) {
+            String owner = FishCatalog.ownerOf(vault, s);
+            Cell c = top.get(s);
+            if (owner != null && !c.isEmpty() && (c.kind() != Kind.FISH
+                    || (!mayDispose && owner.equals(c.fishId()) && c.count() >= c.max()))) {
+                out.add(owner);
+            }
+        }
+        return out;
     }
 
     private static boolean lockAccepts(View v, int vault, Cell c) {

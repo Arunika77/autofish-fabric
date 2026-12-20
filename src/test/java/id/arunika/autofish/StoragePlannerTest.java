@@ -191,7 +191,7 @@ class StoragePlannerTest {
         s.inv.set(20, f(7, 3));
         s.inv.set(9, f(53, 12));
         s.inv.set(10, f(54, 5)); // milik PV 2
-        assertEquals(new Step.Done(false), s.run(v -> StoragePlanner.fishStep(v, 1)));
+        assertEquals(new Step.Done(false), s.run(v -> StoragePlanner.fishStep(v, 1, Set.of())));
         assertEquals(64, s.top.get(7).count());
         assertEquals(12, s.top.get(53).count());
         assertEquals(9, s.inv.get(5).count() + s.inv.get(20).count());
@@ -203,13 +203,54 @@ class StoragePlannerTest {
     void foreignItemInLockedSlotIsLeftAlone() {
         Sim s = new Sim(54);
         s.top.set(7, other(1, 30));
-        s.top.set(8, f(9, 64)); // ikan lain, penuh, di slot yang salah
+        s.top.set(8, other(2, 64));
         s.inv.set(5, f(7, 64));
         s.inv.set(6, f(8, 64));
-        s.run(v -> StoragePlanner.fishStep(v, 1));
+        s.run(v -> StoragePlanner.fishStep(v, 1, Set.of()));
         assertEquals(0, s.clicks);
         assertEquals(List.of(7, 8), StoragePlanner.foreignSlots(1, s.top));
         assertEquals(Set.of(), StoragePlanner.provenFull(1, s.top));
+    }
+
+    // ------------------------------------------------ [salah-slot]
+
+    @Test
+    void misplacedFishMovesToItsOwnSlotAndFreesTheOwner() {
+        Sim s = new Sim(54);
+        s.top.set(7, f(8, 20)); // dua ikan saling menempati slot
+        s.top.set(8, f(7, 30));
+        s.top.set(9, f(60, 5)); // milik PV 2
+        s.inv.set(5, f(9, 12));
+        assertEquals(new Step.Done(false), s.run(v -> StoragePlanner.fishStep(v, 1, Set.of())));
+        assertEquals(f(7, 30), s.top.get(7));
+        assertEquals(f(8, 20), s.top.get(8));
+        assertEquals(f(9, 12), s.top.get(9));
+        assertEquals(5, totalsOf(s.inv).get(60));
+        assertEquals(List.of(), StoragePlanner.foreignSlots(1, s.top));
+    }
+
+    @Test
+    void misplacedFishStaysWithoutRoomOrWhenItsOwnSlotIsBlocked() {
+        Sim s = new Sim(54);
+        s.top.set(7, f(60, 5));
+        assertEquals(new Step.Done(false), s.run(v -> StoragePlanner.fishStep(v, 1, Set.of(fish(60)))));
+        assertEquals(0, s.clicks);
+        for (int i = 3; i < 36; i++) {
+            s.inv.set(i, other(1, 64)); // tinggal hotbar 2-3 yang kosong
+        }
+        s.run(v -> StoragePlanner.fishStep(v, 1, Set.of()));
+        assertEquals(0, s.clicks);
+    }
+
+    @Test
+    void unplaceableKnowsBlockedAndFullSlots() {
+        List<Cell> top = new ArrayList<>(Collections.nCopies(54, Cell.EMPTY));
+        top.set(1, other(1, 1));
+        top.set(2, f(2, 64));
+        top.set(3, f(3, 63));
+        top.set(4, f(60, 64)); // salah slot: akan pergi, jadi slot 4 bukan buntu
+        assertEquals(Set.of(fish(1)), StoragePlanner.unplaceable(1, top, true));
+        assertEquals(Set.of(fish(1), fish(2)), StoragePlanner.unplaceable(1, top, false));
     }
 
     @Test
@@ -217,7 +258,7 @@ class StoragePlannerTest {
         Sim s = new Sim(54);
         s.top.set(7, new Cell(Kind.FISH, fish(7), 777, 10, 64));
         s.inv.set(5, f(7, 4));
-        s.run(v -> StoragePlanner.fishStep(v, 1));
+        s.run(v -> StoragePlanner.fishStep(v, 1, Set.of()));
         assertEquals(0, s.clicks);
     }
 
@@ -225,7 +266,7 @@ class StoragePlannerTest {
     void smallerVaultNeverClicksOutsideItsSlots() {
         Sim s = new Sim(27);
         s.inv.set(5, f(40, 4));
-        s.run(v -> StoragePlanner.fishStep(v, 1));
+        s.run(v -> StoragePlanner.fishStep(v, 1, Set.of()));
         assertEquals(0, s.clicks);
     }
 
@@ -383,6 +424,8 @@ class StoragePlannerTest {
             Map<Integer, Integer> before = grandTotal(s, vaults);
             Set<String> full = new HashSet<>();
             Set<Integer> visited = new HashSet<>();
+            Set<String> blocked = new HashSet<>();
+            int visits = 0;
             Map<Integer, Integer> disposed = Map.of();
             Integer visit;
             while ((visit = StoragePlanner.nextVisit(s.inv, ROD, visited, full, true, false)) != null) {
@@ -397,11 +440,21 @@ class StoragePlannerTest {
                 s.top = vaults.get(n);
                 full.addAll(StoragePlanner.provenFull(n, s.top));
                 List<Cell> opened = List.copyOf(s.top);
-                s.run(v -> n <= 6 ? StoragePlanner.fishStep(v, n)
-                        : n == 7 ? StoragePlanner.pelletStep(v) : StoragePlanner.otherStep(v));
+                s.run(v -> {
+                    Step step = n <= 6 ? StoragePlanner.fishStep(v, n, blocked)
+                            : n == 7 ? StoragePlanner.pelletStep(v) : StoragePlanner.otherStep(v);
+                    if (step instanceof Step.Click c && StoragePlanner.revisitAfter(v, n, c) instanceof Integer home) {
+                        visited.remove(home);
+                    }
+                    return step;
+                });
+                blocked.addAll(StoragePlanner.unplaceable(n, s.top, true));
                 assertTrue(s.hand.isEmpty());
+                assertTrue(++visits < 400, "kunjungan tidak pernah selesai");
                 for (int slot : StoragePlanner.foreignSlots(n, opened)) {
-                    assertEquals(opened.get(slot), s.top.get(slot));
+                    if (opened.get(slot).kind() != Kind.FISH) {
+                        assertEquals(opened.get(slot), s.top.get(slot));
+                    }
                 }
             }
             for (int key : disposed.keySet()) {

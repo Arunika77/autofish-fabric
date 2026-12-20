@@ -82,6 +82,8 @@ public final class StorageRun {
     private static int finishedRuns;
     private static final Set<Integer> VISITED = new HashSet<>();
     private static final Set<String> PROVEN_FULL = new HashSet<>();
+    /** [salah-slot] Jenis yang slot benarnya terbaca tidak bisa menerima di putaran ini. */
+    private static final Set<String> UNPLACEABLE = new HashSet<>();
     private static final Map<String, Integer> SEEN_CLICKS = new HashMap<>();
     private static final List<String> NOTES = new ArrayList<>();
 
@@ -204,6 +206,7 @@ public final class StorageRun {
         quietTicks = 0;
         VISITED.clear();
         PROVEN_FULL.clear();
+        UNPLACEABLE.clear();
         NOTES.clear();
         phase = Phase.CLOSED;
         wait = 1;
@@ -238,7 +241,7 @@ public final class StorageRun {
                 if (screenGone) {
                     abort(label(visit) + " was closed");
                 } else {
-                    identify(client, player);
+                    identify(client, config, player);
                 }
             }
             case WORK, SETTLE -> {
@@ -299,7 +302,7 @@ public final class StorageRun {
     }
 
     /** [kenali-layar] Isi layar baru dipercaya sesudah server mengirimnya (stateId berubah dari 0). */
-    private static void identify(Minecraft client, LocalPlayer player) {
+    private static void identify(Minecraft client, AutoFishConfig config, LocalPlayer player) {
         AbstractContainerMenu menu = player.containerMenu;
         int age = IDENTIFY_TICKS - wait;
         if (age < LOAD_TICKS || (menu.getStateId() == 0 && wait > 0)) {
@@ -320,6 +323,7 @@ public final class StorageRun {
         LOGGER.info("[auto-storage] {} opened: \"{}\", {} slots", label(visit), title, view.top().size());
         if (visit <= FishCatalog.FISH_VAULTS) {
             PROVEN_FULL.addAll(StoragePlanner.provenFull(visit, view.top()));
+            learn(config, view);
             noteForeign(player, view);
         }
         if (mode == Mode.CHECK) {
@@ -334,7 +338,7 @@ public final class StorageRun {
         Step step = visit == StoragePlanner.DISPOSAL ? StoragePlanner.disposalStep(view, PROVEN_FULL)
                 : visit == StoragePlanner.PELLET_VAULT ? StoragePlanner.pelletStep(view)
                 : visit == StoragePlanner.OTHER_VAULT ? StoragePlanner.otherStep(view)
-                : StoragePlanner.fishStep(view, visit);
+                : StoragePlanner.fishStep(view, visit, UNPLACEABLE);
         switch (step) {
             case Step.Click c -> {
                 // Klik yang sama pada keadaan yang sama berulang kali berarti server membatalkannya.
@@ -345,6 +349,10 @@ public final class StorageRun {
                 }
                 if (visit == StoragePlanner.DISPOSAL && !c.top()) {
                     disposedStacks++;
+                }
+                Integer home = StoragePlanner.revisitAfter(view, visit, c);
+                if (home != null) {
+                    VISITED.remove(home); // [salah-slot] PV asal ikan ini mungkin sudah lewat: buka lagi
                 }
                 click(player, gameMode, c);
                 phase = Phase.WORK;
@@ -359,6 +367,10 @@ public final class StorageRun {
                 if (full) {
                     mayDispose = false; // [jangan-buang] PV penuh: tidak ada yang dibuang di putaran ini
                     problem = label(visit) + " is full";
+                }
+                if (visit <= FishCatalog.FISH_VAULTS) {
+                    learn(config, view);
+                    noteForeign(player, view); // hanya yang benar-benar tertinggal
                 }
                 if (visit == StoragePlanner.PELLET_VAULT) {
                     pelletVaultEmpty = view.top().stream().noneMatch(t -> t.kind() == Kind.PELLET);
@@ -451,7 +463,19 @@ public final class StorageRun {
         }
     }
 
+    /** [salah-slot] Catat slot PV ini yang tidak bisa menerima ikannya. */
+    private static void learn(AutoFishConfig config, View view) {
+        for (int s = 0; s < view.top().size(); s++) {
+            String owner = FishCatalog.ownerOf(visit, s);
+            if (owner != null) {
+                UNPLACEABLE.remove(owner);
+            }
+        }
+        UNPLACEABLE.addAll(StoragePlanner.unplaceable(visit, view.top(), mayDispose && config.disposeExcessFish));
+    }
+
     private static void noteForeign(LocalPlayer player, View view) {
+        NOTES.removeIf(n -> n.startsWith(label(visit) + " "));
         for (int s : StoragePlanner.foreignSlots(visit, view.top())) {
             String note = label(visit) + " row " + (s / 9 + 1) + " column " + (s % 9 + 1) + " is for "
                     + FishCatalog.nameOf(FishCatalog.ownerOf(visit, s)) + " but holds "
