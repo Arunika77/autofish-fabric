@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "id.arunika.autofish.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"SoundEngineMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
