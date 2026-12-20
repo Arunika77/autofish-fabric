@@ -19,8 +19,13 @@ lalu memancing dilanjutkan.
 
 Pembuangan lewat `/disposal` hanya untuk ikan yang ID Slimefun-nya ada di katalog dan yang slot PV-nya terbaca 64 saat
 PV itu dibuka di putaran yang sama. Kalau ada PV yang tidak terbuka, bukan PV yang diminta, tertutup di tengah jalan,
-menolak barang, atau penuh (PV 7 dan 8), tidak ada yang dibuang di putaran itu. Slot ikan yang ditempati barang lain
-dibiarkan: ikannya tetap di tas dan letaknya dilaporkan di chat.
+menolak barang, atau penuh (PV 7 dan 8), tidak ada yang dibuang di putaran itu.
+
+Ikan yang tersimpan di slot yang salah di PV 1 sampai 6 dipindahkan ke slotnya sendiri saat PV itu dibuka. Barang yang
+bukan ikan dibiarkan: ikan pemilik slotnya tetap di tas dan letaknya dilaporkan di chat.
+
+Tombol "Store to PV" di bawah panel inventory menjalankan putaran yang sama kapan saja, misalnya sesudah mengambil ikan
+dari peti. AutoFish tidak perlu menyala.
 
 Kalau penyimpanan gagal, memancing tetap berhenti dan dicoba lagi sesudah 30 detik, lalu makin jarang sampai 5 menit.
 
