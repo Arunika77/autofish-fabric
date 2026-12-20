@@ -9,8 +9,13 @@ import io.netty.channel.ChannelDuplexHandler;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelPromise;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -91,6 +96,7 @@ public final class StorageE2e implements ClientModInitializer {
         cancelledWhileOpening();
         outOfBait();
         checkOnly();
+        buttonTidiesVaults();
     }
 
     // ---------------------------------------------------------------- skenario
@@ -268,6 +274,53 @@ public final class StorageE2e implements ClientModInitializer {
         check(FakeVaults.COMMANDS.size() == 8, "kedelapan PV dibuka: " + FakeVaults.COMMANDS);
         check(onServer(() -> count(inv(), FishCatalog.ids().get(0))) == 20, "isi tas tidak berubah");
         conserved(before, Map.of());
+    }
+
+    /** [salah-slot] + [tombol-simpan] Keadaan PV 5 milik Kebat: tujuh slot dust ditempati ikan lain. */
+    private static void buttonTidiesVaults() throws Exception {
+        int[] wrong = {32, 75, 78, 229, 187, 192, 239};
+        setup("tombol di inventory, ikan salah slot di PV 5", () -> {
+            for (int i = 0; i < 7; i++) {
+                FakeVaults.vault(5).setItem(i, fish(wrong[i], 10 + i));
+                inv().setItem(9 + i, fish(216 + i, 5 + i));
+            }
+            FakeVaults.vault(5).setItem(20, other("diamond", 3));
+            inv().setItem(1, pellet(64));
+            inv().setItem(2, pellet(64));
+        });
+        Map<String, Integer> before = onServer(StorageE2e::totals);
+        onClient(() -> {
+            MC.gui.setScreen(new InventoryScreen(MC.player));
+            return null;
+        });
+        Thread.sleep(600);
+        AbstractWidget b = onClient(() -> Screens.getWidgets(MC.gui.screen()).stream()
+                .filter(w -> w.getMessage().getString().equals("Store to PV")).findFirst().orElse(null));
+        check(b != null, "tombol Store to PV ada di inventory");
+        shot("tombol.png");
+        int runs = StorageRun.finishedRuns();
+        onClient(() -> MC.gui.screen().mouseClicked(new MouseButtonEvent(b.getX() + 5, b.getY() + 5,
+                new MouseButtonInfo(0, 0)), false));
+        waitFor("putaran dari tombol selesai", 90, () -> StorageRun.finishedRuns() > runs);
+        Thread.sleep(600);
+        check(StorageRun.lastRunOk(), "putaran dari tombol berhasil: " + StorageRun.lastProblem());
+        conserved(before, Map.of());
+        onServer(() -> {
+            boolean home = true;
+            for (int i = 0; i < 7; i++) {
+                home &= inOwnSlot(wrong[i], 10 + i) && inOwnSlot(216 + i, 5 + i);
+            }
+            check(home, "14 ikan ada di slotnya sendiri, kunjungan: " + FakeVaults.COMMANDS);
+            check(FakeVaults.vault(5).getItem(20).is(Items.DIAMOND), "barang bukan ikan tidak dipindah");
+            return null;
+        });
+        check(MC.gui.screen() == null, "tidak ada layar yang tertinggal sesudah tombol");
+    }
+
+    private static boolean inOwnSlot(int i, int n) {
+        FishCatalog.Lock l = FishCatalog.lockOf(FishCatalog.ids().get(i));
+        ItemStack st = FakeVaults.vault(l.vault()).getItem(l.slot());
+        return id(st).equals(FishCatalog.ids().get(i)) && st.getCount() == n;
     }
 
     // ---------------------------------------------------------------- pembantu

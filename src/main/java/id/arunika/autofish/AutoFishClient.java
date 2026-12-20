@@ -54,6 +54,7 @@ public final class AutoFishClient implements ClientModInitializer {
                         .then(ClientCommands.literal("check")
                                 .executes(c -> storage(c.getSource(), StorageRun.Mode.CHECK)))));
 
+        InventoryButton.register();
         ClientTickEvents.END_CLIENT_TICK.register(AutoFishEngine::onEndClientTick);
         ClientReceiveMessageEvents.GAME.register(AutoFishEngine::onGameMessage);
         HudElementRegistry.addLast(

@@ -27,5 +27,8 @@
 	"autofish.config.auto_storage.tooltip": "When 1 or 0 inventory slots are free: fish go to their fixed slot in PV 1-6, Fish Pellets to PV 7, everything else to PV 8, then fishing resumes. Hotbar 1 is never touched; hotbar 2-3 are kept for pellets.",
 	"autofish.config.dispose_excess": "Dispose Excess Fish",
 	"autofish.config.dispose_excess.tooltip": "Fish whose PV slot already holds 64 are deleted through /disposal. Nothing is disposed if any vault fails to open or is full.",
+	"autofish.inventory.store": "Store to PV",
+	"autofish.inventory.store.tooltip": "Store now: fish to PV 1-6, Fish Pellets to PV 7, everything else to PV 8. Hotbar 1 and the held slot stay.",
+	"autofish.inventory.store.tooltip.dispose": "Store now: fish to PV 1-6, Fish Pellets to PV 7, everything else to PV 8. Hotbar 1 and the held slot stay. Fish that already have 64 in PV are DELETED through /disposal.",
 	"autofish.config.hint": "Default toggle key: K. Auto-recasts if entities are cleared or bobber leaves water."
 }

@@ -3,6 +3,7 @@
 	"package": "id.arunika.autofish.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"AbstractContainerScreenAccessor",
 		"SoundEngineMixin"
 	],
 	"injectors": {
