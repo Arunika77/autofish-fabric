@@ -1,0 +1,286 @@
+# [katalog-ikan] id<TAB>nama. Urutan menentukan slot PV: jangan diurutkan ulang, tambah hanya di akhir.
+MF_FISH_COAL	Coal Fish
+MF_FISH_COPPER	Copper Fish
+MF_FISH_ROTTEN_FLESH	Rotten Flesh Fish
+MF_FISH_BONE	Bone Fish
+MF_FISH_ARROW	Arrow Fish
+MF_FISH_STRING	String Fish
+MF_FISH_SPIDER_EYE	Spider Eye Fish
+MF_FISH_GUNPOWDER	Gunpowder Fish
+MF_FISH_LEATHER	Leather Fish
+MF_FISH_FEATHER	Feather Fish
+MF_FISH_EGG	Egg Fish
+MF_FISH_BEEF	Beef Fish
+MF_FISH_PORKCHOP	Porkchop Fish
+MF_FISH_CHICKEN	Chicken Fish
+MF_FISH_MUTTON	Mutton Fish
+MF_FISH_INK_SAC	Ink Sac Fish
+MF_FISH_GOLD_NUGGET	Gold Nugget Fish
+MF_FISH_STONE	Stone Fish
+MF_FISH_COBBLESTONE	Cobblestone Fish
+MF_FISH_GRAVEL	Gravel Fish
+MF_FISH_SAND	Sand Fish
+MF_FISH_DIORITE	Diorite Fish
+MF_FISH_GRANITE	Granite Fish
+MF_FISH_ANDESITE	Andesite Fish
+MF_FISH_CLAY	Clay Fish
+MF_FISH_CLAY_BALL	Clay Ball Fish
+MF_FISH_SNOW_BLOCK	Snow Block Fish
+MF_FISH_SNOWBALL	Snowball Fish
+MF_FISH_FLINT	Flint Fish
+MF_FISH_BONE_BLOCK	Bone Block Fish
+MF_FISH_NETHERRACK	Netherrack Fish
+MF_FISH_LILY_PAD	Lily Pad Fish
+MF_FISH_ICE	Ice Fish
+MF_FISH_WHEAT_SEEDS	Wheat Seeds Fish
+MF_FISH_CARROT	Carrot Fish
+MF_FISH_POTATO	Potato Fish
+MF_FISH_BEETROOT	Beetroot Fish
+MF_FISH_BEETROOT_SEEDS	Beetroot Seeds Fish
+MF_FISH_MELON_SLICE	Melon Slice Fish
+MF_FISH_PUMPKIN	Pumpkin Fish
+MF_FISH_SUGAR_CANE	Sugar Cane Fish
+MF_FISH_CACTUS	Cactus Fish
+MF_FISH_BAMBOO	Bamboo Fish
+MF_FISH_KELP	Kelp Fish
+MF_FISH_SWEET_BERRIES	Sweet Berries Fish
+MF_FISH_COCOA_BEANS	Cocoa Beans Fish
+MF_FISH_BROWN_MUSHROOM	Brown Mushroom Fish
+MF_FISH_RED_MUSHROOM	Red Mushroom Fish
+MF_FISH_WHEAT	Wheat Fish
+MF_FISH_DRIED_KELP	Dried Kelp Fish
+MF_FISH_BONE_MEAL	Bone Meal Fish
+MF_FISH_COD	Cod Fish
+MF_FISH_SALMON	Salmon Fish
+MF_FISH_DANDELION	Dandelion Fish
+MF_FISH_POPPY	Poppy Fish
+MF_FISH_BLUE_ORCHID	Blue Orchid Fish
+MF_FISH_ALLIUM	Allium Fish
+MF_FISH_AZURE_BLUET	Azure Bluet Fish
+MF_FISH_RED_TULIP	Red Tulip Fish
+MF_FISH_ORANGE_TULIP	Orange Tulip Fish
+MF_FISH_WHITE_TULIP	White Tulip Fish
+MF_FISH_PINK_TULIP	Pink Tulip Fish
+MF_FISH_OXEYE_DAISY	Oxeye Daisy Fish
+MF_FISH_CORNFLOWER	Cornflower Fish
+MF_FISH_LILY_OF_THE_VALLEY	Lily Of The Valley Fish
+MF_FISH_SUNFLOWER	Sunflower Fish
+MF_FISH_LILAC	Lilac Fish
+MF_FISH_ROSE_BUSH	Rose Bush Fish
+MF_FISH_PEONY	Peony Fish
+MF_FISH_PINK_PETALS	Pink Petals Fish
+MF_FISH_OPEN_EYEBLOSSOM	Open Eyeblossom Fish
+MF_FISH_CLOSED_EYEBLOSSOM	Closed Eyeblossom Fish
+MF_FISH_OAK_LOG	Oak Log Fish
+MF_FISH_SPRUCE_LOG	Spruce Log Fish
+MF_FISH_BIRCH_LOG	Birch Log Fish
+MF_FISH_JUNGLE_LOG	Jungle Log Fish
+MF_FISH_ACACIA_LOG	Acacia Log Fish
+MF_FISH_DARK_OAK_LOG	Dark Oak Log Fish
+MF_FISH_MANGROVE_LOG	Mangrove Log Fish
+MF_FISH_OAK_LEAVES	Oak Leaves Fish
+MF_FISH_SPRUCE_LEAVES	Spruce Leaves Fish
+MF_FISH_BIRCH_LEAVES	Birch Leaves Fish
+MF_FISH_JUNGLE_LEAVES	Jungle Leaves Fish
+MF_FISH_ACACIA_LEAVES	Acacia Leaves Fish
+MF_FISH_DARK_OAK_LEAVES	Dark Oak Leaves Fish
+MF_FISH_MANGROVE_LEAVES	Mangrove Leaves Fish
+MF_FISH_AZALEA_LEAVES	Azalea Leaves Fish
+MF_FISH_WHITE_WOOL	White Wool Fish
+MF_FISH_ORANGE_WOOL	Orange Wool Fish
+MF_FISH_MAGENTA_WOOL	Magenta Wool Fish
+MF_FISH_LIGHT_BLUE_WOOL	Light Blue Wool Fish
+MF_FISH_YELLOW_WOOL	Yellow Wool Fish
+MF_FISH_LIME_WOOL	Lime Wool Fish
+MF_FISH_PINK_WOOL	Pink Wool Fish
+MF_FISH_GRAY_WOOL	Gray Wool Fish
+MF_FISH_LIGHT_GRAY_WOOL	Light Gray Wool Fish
+MF_FISH_CYAN_WOOL	Cyan Wool Fish
+MF_FISH_PURPLE_WOOL	Purple Wool Fish
+MF_FISH_BLUE_WOOL	Blue Wool Fish
+MF_FISH_BROWN_WOOL	Brown Wool Fish
+MF_FISH_GREEN_WOOL	Green Wool Fish
+MF_FISH_RED_WOOL	Red Wool Fish
+MF_FISH_BLACK_WOOL	Black Wool Fish
+MF_FISH_GLASS	Glass Fish
+MF_FISH_WHITE_STAINED_GLASS	White Stained Glass Fish
+MF_FISH_ORANGE_STAINED_GLASS	Orange Stained Glass Fish
+MF_FISH_MAGENTA_STAINED_GLASS	Magenta Stained Glass Fish
+MF_FISH_LIGHT_BLUE_STAINED_GLASS	Light Blue Stained Glass Fish
+MF_FISH_YELLOW_STAINED_GLASS	Yellow Stained Glass Fish
+MF_FISH_LIME_STAINED_GLASS	Lime Stained Glass Fish
+MF_FISH_PINK_STAINED_GLASS	Pink Stained Glass Fish
+MF_FISH_GRAY_STAINED_GLASS	Gray Stained Glass Fish
+MF_FISH_LIGHT_GRAY_STAINED_GLASS	Light Gray Stained Glass Fish
+MF_FISH_CYAN_STAINED_GLASS	Cyan Stained Glass Fish
+MF_FISH_PURPLE_STAINED_GLASS	Purple Stained Glass Fish
+MF_FISH_BLUE_STAINED_GLASS	Blue Stained Glass Fish
+MF_FISH_BROWN_STAINED_GLASS	Brown Stained Glass Fish
+MF_FISH_GREEN_STAINED_GLASS	Green Stained Glass Fish
+MF_FISH_RED_STAINED_GLASS	Red Stained Glass Fish
+MF_FISH_BLACK_STAINED_GLASS	Black Stained Glass Fish
+MF_FISH_GLASS_PANE	Glass Pane Fish
+MF_FISH_WHITE_STAINED_GLASS_PANE	White Stained Glass Pane Fish
+MF_FISH_ORANGE_STAINED_GLASS_PANE	Orange Stained Glass Pane Fish
+MF_FISH_MAGENTA_STAINED_GLASS_PANE	Magenta Stained Glass Pane Fish
+MF_FISH_LIGHT_BLUE_STAINED_GLASS_PANE	Light Blue Stained Glass Pane Fish
+MF_FISH_YELLOW_STAINED_GLASS_PANE	Yellow Stained Glass Pane Fish
+MF_FISH_LIME_STAINED_GLASS_PANE	Lime Stained Glass Pane Fish
+MF_FISH_PINK_STAINED_GLASS_PANE	Pink Stained Glass Pane Fish
+MF_FISH_GRAY_STAINED_GLASS_PANE	Gray Stained Glass Pane Fish
+MF_FISH_LIGHT_GRAY_STAINED_GLASS_PANE	Light Gray Stained Glass Pane Fish
+MF_FISH_CYAN_STAINED_GLASS_PANE	Cyan Stained Glass Pane Fish
+MF_FISH_PURPLE_STAINED_GLASS_PANE	Purple Stained Glass Pane Fish
+MF_FISH_BLUE_STAINED_GLASS_PANE	Blue Stained Glass Pane Fish
+MF_FISH_BROWN_STAINED_GLASS_PANE	Brown Stained Glass Pane Fish
+MF_FISH_GREEN_STAINED_GLASS_PANE	Green Stained Glass Pane Fish
+MF_FISH_RED_STAINED_GLASS_PANE	Red Stained Glass Pane Fish
+MF_FISH_BLACK_STAINED_GLASS_PANE	Black Stained Glass Pane Fish
+MF_FISH_WHITE_DYE	White Dye Fish
+MF_FISH_ORANGE_DYE	Orange Dye Fish
+MF_FISH_MAGENTA_DYE	Magenta Dye Fish
+MF_FISH_LIGHT_BLUE_DYE	Light Blue Dye Fish
+MF_FISH_YELLOW_DYE	Yellow Dye Fish
+MF_FISH_LIME_DYE	Lime Dye Fish
+MF_FISH_PINK_DYE	Pink Dye Fish
+MF_FISH_GRAY_DYE	Gray Dye Fish
+MF_FISH_LIGHT_GRAY_DYE	Light Gray Dye Fish
+MF_FISH_CYAN_DYE	Cyan Dye Fish
+MF_FISH_PURPLE_DYE	Purple Dye Fish
+MF_FISH_BLUE_DYE	Blue Dye Fish
+MF_FISH_BROWN_DYE	Brown Dye Fish
+MF_FISH_GREEN_DYE	Green Dye Fish
+MF_FISH_RED_DYE	Red Dye Fish
+MF_FISH_BLACK_DYE	Black Dye Fish
+MF_FISH_IRON	Iron Fish
+MF_FISH_GOLD	Gold Fish
+MF_FISH_LAPIS	Lapis Fish
+MF_FISH_REDSTONE	Redstone Fish
+MF_FISH_QUARTZ	Quartz Fish
+MF_FISH_SLIME_BALL	Slime Ball Fish
+MF_FISH_MAGMA_CREAM	Magma Cream Fish
+MF_FISH_RABBIT	Rabbit Fish
+MF_FISH_RABBIT_HIDE	Rabbit Hide Fish
+MF_FISH_GLOW_INK_SAC	Glow Ink Sac Fish
+MF_FISH_PRISMARINE_SHARD	Prismarine Shard Fish
+MF_FISH_PRISMARINE_CRYSTALS	Prismarine Crystals Fish
+MF_FISH_END_STONE	End Stone Fish
+MF_FISH_SOUL_SAND	Soul Sand Fish
+MF_FISH_OBSIDIAN	Obsidian Fish
+MF_FISH_MAGMA_BLOCK	Magma Block Fish
+MF_FISH_QUARTZ_BLOCK	Quartz Block Fish
+MF_FISH_WATER_BUCKET	Water Bucket Fish
+MF_FISH_LAVA_BUCKET	Lava Bucket Fish
+MF_FISH_PACKED_ICE	Packed Ice Fish
+MF_FISH_NETHER_WART	Nether Wart Fish
+MF_FISH_GLOW_BERRIES	Glow Berries Fish
+MF_FISH_TROPICAL_FISH	Magic Tropical Fish
+MF_FISH_PUFFERFISH	Magic Pufferfish
+MF_FISH_HONEYCOMB	Honeycomb Fish
+MF_FISH_HONEY_BOTTLE	Honey Bottle Fish
+MF_FISH_CHERRY_LOG	Cherry Log Fish
+MF_FISH_PALE_OAK_LOG	Pale Oak Log Fish
+MF_FISH_CRIMSON_STEM	Crimson Stem Fish
+MF_FISH_WARPED_STEM	Warped Stem Fish
+MF_FISH_CHERRY_LEAVES	Cherry Leaves Fish
+MF_FISH_PALE_OAK_LEAVES	Pale Oak Leaves Fish
+MF_FISH_FLOWERING_AZALEA_LEAVES	Flowering Azalea Leaves Fish
+MF_FISH_TINTED_GLASS	Tinted Glass Fish
+MF_FISH_DIAMOND	Diamond Fish
+MF_FISH_EMERALD	Emerald Fish
+MF_FISH_TURTLE_SCUTE	Turtle Scute Fish
+MF_FISH_ENDER_PEARL	Ender Pearl Fish
+MF_FISH_BLAZE_ROD	Blaze Rod Fish
+MF_FISH_GHAST_TEAR	Ghast Tear Fish
+MF_FISH_PHANTOM_MEMBRANE	Phantom Membrane Fish
+MF_FISH_RABBIT_FOOT	Rabbit Foot Fish
+MF_FISH_ARMADILLO_SCUTE	Armadillo Scute Fish
+MF_FISH_BREEZE_ROD	Breeze Rod Fish
+MF_FISH_NAUTILUS_SHELL	Nautilus Shell Fish
+MF_FISH_BLUE_ICE	Blue Ice Fish
+MF_FISH_CHORUS_FRUIT	Chorus Fruit Fish
+MF_FISH_TORCHFLOWER_SEEDS	Torchflower Seeds Fish
+MF_FISH_PITCHER_POD	Pitcher Pod Fish
+MF_FISH_WITHER_ROSE	Wither Rose Fish
+MF_FISH_TORCHFLOWER	Torchflower Fish
+MF_FISH_PITCHER_PLANT	Pitcher Plant Fish
+MF_FISH_SPORE_BLOSSOM	Spore Blossom Fish
+MF_FISH_HONEY_BLOCK	Honey Block Fish
+MF_FISH_HONEYCOMB_BLOCK	Honeycomb Block Fish
+MF_FISH_SHULKER_SHELL	Shulker Shell Fish
+MF_FISH_WITHER_SKELETON_SKULL	Wither Skeleton Skull Fish
+MF_FISH_TOTEM_OF_UNDYING	Totem Of Undying Fish
+MF_FISH_NETHERITE	Netherite Fish
+MF_FISH_NETHER_STAR	Nether Star Fish
+MF_FISH_SF_IRON_DUST	Iron Dust Fish
+MF_FISH_SF_GOLD_DUST	Gold Dust Fish
+MF_FISH_SF_COPPER_DUST	Copper Dust Fish
+MF_FISH_SF_TIN_DUST	Tin Dust Fish
+MF_FISH_SF_SILVER_DUST	Silver Dust Fish
+MF_FISH_SF_ALUMINUM_DUST	Aluminum Dust Fish
+MF_FISH_SF_LEAD_DUST	Lead Dust Fish
+MF_FISH_SF_ZINC_DUST	Zinc Dust Fish
+MF_FISH_SF_MAGNESIUM_DUST	Magnesium Dust Fish
+MF_FISH_SF_SIFTED_ORE	Sifted Ore Fish
+MF_FISH_SF_SULFATE	Sulfate Fish
+MF_FISH_SF_ALUMINUM_INGOT	Aluminum Ingot Fish
+MF_FISH_SF_COPPER_INGOT	Copper Ingot Fish
+MF_FISH_SF_TIN_INGOT	Tin Ingot Fish
+MF_FISH_SF_SILVER_INGOT	Silver Ingot Fish
+MF_FISH_SF_LEAD_INGOT	Lead Ingot Fish
+MF_FISH_SF_ZINC_INGOT	Zinc Ingot Fish
+MF_FISH_SF_MAGNESIUM_INGOT	Magnesium Ingot Fish
+MF_FISH_SF_MAGIC_LUMP_1	Magical Lump I Fish
+MF_FISH_SF_ENDER_LUMP_1	Ender Lump I Fish
+MF_FISH_SF_CARBON	Carbon Fish
+MF_FISH_SF_SILICON	Silicon Fish
+MF_FISH_SF_GOLD_4K	4-Carat Gold Ingot Fish
+MF_FISH_SF_GOLD_6K	6-Carat Gold Ingot Fish
+MF_FISH_SF_GOLD_8K	8-Carat Gold Ingot Fish
+MF_FISH_SF_GOLD_10K	10-Carat Gold Ingot Fish
+MF_FISH_SF_NICKEL_INGOT	Nickel Ingot Fish
+MF_FISH_SF_COBALT_INGOT	Cobalt Ingot Fish
+MF_FISH_SF_BRONZE_INGOT	Bronze Ingot Fish
+MF_FISH_SF_BRASS_INGOT	Brass Ingot Fish
+MF_FISH_SF_BILLON_INGOT	Billon Ingot Fish
+MF_FISH_SF_SOLDER_INGOT	Solder Ingot Fish
+MF_FISH_SF_STEEL_INGOT	Steel Ingot Fish
+MF_FISH_SF_ALUMINUM_BRASS_INGOT	Aluminum Brass Ingot Fish
+MF_FISH_SF_ALUMINUM_BRONZE_INGOT	Aluminum Bronze Ingot Fish
+MF_FISH_SF_MAGIC_LUMP_2	Magical Lump II Fish
+MF_FISH_SF_ENDER_LUMP_2	Ender Lump II Fish
+MF_FISH_SF_HEATING_COIL	Heating Coil Fish
+MF_FISH_SF_ELECTRO_MAGNET	Electromagnet Fish
+MF_FISH_SF_ELECTRIC_MOTOR	Electric Motor Fish
+MF_FISH_SF_COMPRESSED_CARBON	Compressed Carbon Fish
+MF_FISH_SF_FERROSILICON	Ferrosilicon Fish
+MF_FISH_SF_MAGNESIUM_SALT	Magnesium Salt Fish
+MF_FISH_SF_SYNTHETIC_SAPPHIRE	Synthetic Sapphire Fish
+MF_FISH_SF_OIL_BUCKET	Oil Bucket Fish
+MF_FISH_SF_GOLD_12K	12-Carat Gold Ingot Fish
+MF_FISH_SF_GOLD_14K	14-Carat Gold Ingot Fish
+MF_FISH_SF_GOLD_16K	16-Carat Gold Ingot Fish
+MF_FISH_SF_GOLD_18K	18-Carat Gold Ingot Fish
+MF_FISH_SF_DURALUMIN_INGOT	Duralumin Ingot Fish
+MF_FISH_SF_CORINTHIAN_BRONZE_INGOT	Corinthian Bronze Ingot Fish
+MF_FISH_SF_DAMASCUS_STEEL_INGOT	Damascus Steel Ingot Fish
+MF_FISH_SF_REDSTONE_ALLOY	Redstone Alloy Ingot Fish
+MF_FISH_SF_GILDED_IRON	Gilded Iron Fish
+MF_FISH_SF_HARDENED_METAL_INGOT	Hardened Metal Ingot Fish
+MF_FISH_SF_MAGIC_LUMP_3	Magical Lump III Fish
+MF_FISH_SF_ENDER_LUMP_3	Ender Lump III Fish
+MF_FISH_SF_PLASTIC_SHEET	Plastic Sheet Fish
+MF_FISH_SF_URANIUM	Uranium Fish
+MF_FISH_SF_BLISTERING_INGOT	Blistering Ingot (33%) Fish
+MF_FISH_SF_BLISTERING_INGOT_2	Blistering Ingot (66%) Fish
+MF_FISH_SF_CARBON_CHUNK	Carbon Chunk Fish
+MF_FISH_SF_RAW_CARBONADO	Raw Carbonado Fish
+MF_FISH_SF_SYNTHETIC_DIAMOND	Synthetic Diamond Fish
+MF_FISH_SF_SYNTHETIC_EMERALD	Synthetic Emerald Fish
+MF_FISH_SF_FUEL_BUCKET	Fuel Bucket Fish
+MF_FISH_SF_GOLD_20K	20-Carat Gold Ingot Fish
+MF_FISH_SF_GOLD_22K	22-Carat Gold Ingot Fish
+MF_FISH_SF_GOLD_24K	24-Carat Gold Ingot Fish
+MF_FISH_SF_REINFORCED_ALLOY_INGOT	Reinforced Alloy Ingot Fish
+MF_FISH_SF_BLISTERING_INGOT_3	Blistering Ingot Fish
+MF_FISH_SF_CARBONADO	Carbonado Fish
