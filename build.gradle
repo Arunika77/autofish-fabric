@@ -20,10 +20,32 @@ repositories {
 	mavenCentral()
 }
 
+// [uji-klien] server tiruan /pv dan /disposal untuk game dev, tidak ikut ke jar
+sourceSets {
+	e2e {
+		compileClasspath += main.compileClasspath + main.output
+		runtimeClasspath += main.runtimeClasspath + main.output
+	}
+}
+
 loom {
 	mods {
 		"autofish" {
 			sourceSet sourceSets.main
+		}
+		"autofish_e2e" {
+			sourceSet sourceSets.e2e
+		}
+	}
+	runs {
+		// [uji-klien] ./gradlew runE2e : butuh dunia run-e2e/saves/uji dan run-e2e/options.txt, lihat README.md
+		e2e {
+			client()
+			name = "Storage E2E"
+			vmArg "-Xmx2G"
+			source sourceSets.e2e
+			programArgs "--quickPlaySingleplayer", "uji", "--width", "854", "--height", "480"
+			runDir "run-e2e"
 		}
 	}
 }

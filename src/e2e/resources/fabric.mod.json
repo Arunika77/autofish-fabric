@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "autofish_e2e",
+	"version": "1.0.0",
+	"name": "AutoFish E2E",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"id.arunika.autofish.e2e.FakeVaults"
+		],
+		"client": [
+			"id.arunika.autofish.e2e.StorageE2e"
+		]
+	},
+	"depends": {
+		"autofish": "*"
+	}
+}

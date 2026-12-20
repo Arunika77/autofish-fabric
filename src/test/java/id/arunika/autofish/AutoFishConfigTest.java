@@ -73,6 +73,26 @@ class AutoFishConfigTest {
         assertEquals(2.5, loaded.validRange);
         assertEquals(0, loaded.catchDelayTicks);
         assertEquals(14, loaded.retryDelayTicks);
+        // [auto-storage] berkas lama dari versi 1.0.0 mendapat nilai bawaan
+        assertTrue(loaded.autoStorage);
+        assertTrue(loaded.disposeExcessFish);
+        assertEquals(1, loaded.storageFreeSlots);
+        assertEquals("pv", loaded.vaultCommand);
+        assertEquals("disposal", loaded.disposalCommand);
+    }
+
+    @Test
+    void storageCommandsAreCleanedUp() {
+        AutoFishConfig cfg = new AutoFishConfig();
+        cfg.vaultCommand = " /playervault ";
+        cfg.disposalCommand = "/";
+        cfg.storageFreeSlots = -4;
+        cfg.storageClickDelay = 0;
+        cfg.clamp();
+        assertEquals("playervault", cfg.vaultCommand);
+        assertEquals("disposal", cfg.disposalCommand);
+        assertEquals(0, cfg.storageFreeSlots);
+        assertEquals(1, cfg.storageClickDelay);
     }
 
     @Test
