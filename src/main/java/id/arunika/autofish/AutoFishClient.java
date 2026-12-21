@@ -12,7 +12,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Client entrypoint for Auto Fishing (Fabric 26.2).
@@ -34,14 +33,12 @@ public final class AutoFishClient implements ClientModInitializer {
 
         TOGGLE_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.autofish.toggle",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_K,
+                InputConstants.KEY_K,
                 KEY_CATEGORY
         ));
 
         OPEN_CONFIG_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.autofish.config",
-                InputConstants.Type.KEYSYM,
                 InputConstants.UNKNOWN.getValue(),
                 KEY_CATEGORY
         ));

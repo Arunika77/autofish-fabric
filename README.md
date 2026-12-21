@@ -1,7 +1,13 @@
-# Auto Fishing (Fabric 26.2)
+# Auto Fishing (Fabric 26.2 dan 26.3)
 
 Mod klien untuk memancing otomatis, termasuk pancingan Magic Fishing (addon Slimefun versi mybezo): tarik, lempar lagi,
 isi umpan, dan simpan hasil ke player vault.
+
+## Memasang
+
+Unduh jar dari [Releases](https://github.com/Arunika77/autofish-fabric/releases): `autofish-<versi>.jar` untuk Minecraft
+26.2, `autofish-<versi>+26.3.jar` untuk 26.3. Butuh Fabric Loader 0.20.1 ke atas, Fabric API, dan Java 25. Mod Menu
+opsional. Sebagian server melarang memancing otomatis, jadi cek aturannya dulu.
 
 ## Auto storage
 
@@ -44,7 +50,14 @@ Di Mod Menu: Auto Storage dan Dispose Excess Fish. Di `config/autofish.json` jug
 Butuh JDK 25 di `JAVA_HOME`.
 
 - `./gradlew build` menjalankan uji unit dan membuat `build/libs/autofish-<versi>.jar`.
+- `./gradlew build -Pmc=26.3` membuat jar untuk 26.3 dari kode yang sama. Opsi itu juga berlaku untuk `runE2e`,
+  dengan folder `run-e2e-26.3`.
 - `./gradlew runE2e` menyalakan game dev dengan `/pv` dan `/disposal` tiruan (`src/e2e`). Butuh satu dunia
   singleplayer di `run-e2e/saves/uji` dan `run-e2e/options.txt` berisi `onboardAccessibility:false` dan
   `pauseOnLostFocus:false`. Hasilnya baris `[e2e] PASS/FAIL` di log.
 - `tools/buat_katalog_ikan.py` membangkitkan ulang katalog. Urutan lama dipertahankan, ikan baru masuk di akhir.
+
+## Kredit
+
+ID dan nama ikan di katalog berasal dari addon Slimefun [Magic Fishing](https://github.com/mybezo/Magic-Fishing) buatan
+mybezo (GPL-3.0). Mod ini tidak memuat kode addon tersebut.

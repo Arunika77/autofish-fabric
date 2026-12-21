@@ -1,5 +1,6 @@
 package id.arunika.autofish.e2e;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import id.arunika.autofish.AutoFishClient;
 import id.arunika.autofish.AutoFishConfig;
 import id.arunika.autofish.FishCatalog;
@@ -300,7 +301,7 @@ public final class StorageE2e implements ClientModInitializer {
         shot("tombol.png");
         int runs = StorageRun.finishedRuns();
         onClient(() -> MC.gui.screen().mouseClicked(new MouseButtonEvent(b.getX() + 5, b.getY() + 5,
-                new MouseButtonInfo(0, 0)), false));
+                new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0)), false));
         waitFor("putaran dari tombol selesai", 90, () -> StorageRun.finishedRuns() > runs);
         Thread.sleep(600);
         check(StorageRun.lastRunOk(), "putaran dari tombol berhasil: " + StorageRun.lastProblem());

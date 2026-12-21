@@ -2,7 +2,13 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
-version = project.version
+// [mc-26.3] ./gradlew build -Pmc=26.3 membuat jar untuk 26.3 dari kode yang sama; tanpa opsi = 26.2
+def mc263 = findProperty('mc') == '26.3'
+def mcVersion = mc263 ? '26.3' : project.minecraft_version
+def fapiVersion = mc263 ? project.fabric_api_version_26_3 : project.fabric_api_version
+def modmenuVersion = mc263 ? project.modmenu_version_26_3 : project.modmenu_version
+
+version = mc263 ? "${project.version}+26.3" : project.version
 group = project.group
 
 base {
@@ -22,6 +28,8 @@ repositories {
 
 // [uji-klien] server tiruan /pv dan /disposal untuk game dev, tidak ikut ke jar
 sourceSets {
+	// [mc-26.3] kelas McCompat berbeda per versi Minecraft
+	main.java.srcDir "src/mc${mcVersion}/java"
 	e2e {
 		compileClasspath += main.compileClasspath + main.output
 		runtimeClasspath += main.runtimeClasspath + main.output
@@ -45,18 +53,18 @@ loom {
 			vmArg "-Xmx2G"
 			source sourceSets.e2e
 			programArgs "--quickPlaySingleplayer", "uji", "--width", "854", "--height", "480"
-			runDir "run-e2e"
+			runDir mc263 ? "run-e2e-26.3" : "run-e2e"
 		}
 	}
 }
 
 dependencies {
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	minecraft "com.mojang:minecraft:${mcVersion}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fapiVersion}"
 
 	// Strictly optional compile-time integration for Mod Menu
-	compileOnly "maven.modrinth:modmenu:${project.modmenu_version}"
+	compileOnly "maven.modrinth:modmenu:${modmenuVersion}"
 
 	testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
 	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
@@ -68,10 +76,12 @@ test {
 
 processResources {
 	def modVersion = project.version
+	def mcDep = "~${mcVersion}".toString()
 	inputs.property "version", modVersion
+	inputs.property "mcDep", mcDep
 
 	filesMatching("fabric.mod.json") {
-		expand "version": modVersion
+		expand "version": modVersion, "mcDep": mcDep
 	}
 }
 

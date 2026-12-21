@@ -383,7 +383,7 @@ public final class AutoFishEngine {
 
         InteractionResult res = gameMode.useItem(player, rodHand);
         if (res.consumesAction()) {
-            player.swing(rodHand);
+            McCompat.swing(player, rodHand);
             if (action == PendingAction.CAST) {
                 myBobber = null;
                 hadLiveHook = false;
